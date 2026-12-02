@@ -5,6 +5,29 @@ An agent skill that turns any [OpenMarket](https://openmarket.xyz) chart into a 
 ![Example run on VVV](docs/images/demo-vvv-chart.png)
 <sub>A real run: candles and the exact marks the agent drew. Walkthrough in [docs/example-run.md](docs/example-run.md).</sub>
 
+## What is OpenMarket?
+
+[OpenMarket](https://openmarket.xyz) is a browser-based charting and market-data platform: one live canvas for crypto, US stocks and ETFs, futures, options, forex and prediction markets. Beyond candles it offers:
+
+- **Order flow:** order-book heatmaps, footprints, cumulative volume delta, liquidation maps, open interest and funding.
+- **Indicators and scripting:** 80+ built-in indicators, plus [wrun](https://openmarket.xyz/wrun), a language for custom market logic that runs live in the browser or the cloud.
+- **Alerts:** on price, odds or scripts, delivered to Telegram, Discord, email, a webhook or the app.
+- **An MCP server for AI agents** at `https://mcp.openmarket.xyz/`. Claude, ChatGPT, Cursor, Codex and Claude Code can read markets, control your charts (symbols, timeframes, indicators, drawings), manage alerts and watchlists, and optionally trade through your own browser tab, within limits you set.
+
+This skill is built on that MCP server. OpenMarket's own agent skills teach the tool mechanics; this one teaches what to do with them.
+
+| Resource | Link |
+|---|---|
+| App | [openmarket.xyz](https://openmarket.xyz) |
+| MCP setup guide for agents | [mcp.openmarket.xyz/llms.txt](https://mcp.openmarket.xyz/llms.txt) |
+| User guide | [openmarket.xyz/learn](https://openmarket.xyz/learn/) |
+| API docs | [openmarket.xyz/docs](https://openmarket.xyz/docs/) |
+| wrun scripting docs | [openmarket.xyz/wrun](https://openmarket.xyz/wrun) |
+| Agent tokens (scripts, CI) | [openmarket.xyz/chart/console/agents](https://openmarket.xyz/chart/console/agents) |
+| Community | [X @openmarket_xyz](https://x.com/openmarket_xyz) · [Discord](https://discord.gg/openmarket) |
+
+> Not to be confused with `openmarkets` on PyPI, an unrelated Yahoo Finance MCP server.
+
 ## How it works
 
 ```mermaid
@@ -36,9 +59,46 @@ The skill ships one style, **volume profile**, as a working default and a refere
 
 See [`examples/profile_example.md`](examples/profile_example.md) for a real combined setup.
 
-## Install
+## Setup
 
-**Requirements:** the OpenMarket MCP connector, signed in with chart access (`mcp:chart`; add `mcp:alerts` for alerts and watchlists). Python 3 with numpy for the scripts.
+### 1. Connect OpenMarket to your agent
+
+You need a free [OpenMarket account](https://openmarket.xyz). The MCP server URL is `https://mcp.openmarket.xyz/` and sign-in is OAuth in the browser, so you never paste a token into chat. Official instructions: [mcp.openmarket.xyz/llms.txt](https://mcp.openmarket.xyz/llms.txt).
+
+**Claude Code**
+```bash
+claude mcp add --scope user --transport http openmarket https://mcp.openmarket.xyz/
+```
+Then run `/mcp` in Claude Code and choose **Authenticate** for `openmarket`.
+
+**Claude apps (claude.ai, Claude Desktop)**
+1. Customize > Connectors > **+** > **Add custom connector**, paste `https://mcp.openmarket.xyz/`, click Add, sign in to OpenMarket.
+2. In a chat, turn it on from **+** > Connectors.
+
+Free plans allow one custom connector. On Team and Enterprise, an Owner adds it in Organization settings > Connectors first, then members click Connect.
+
+**Codex**
+```bash
+codex mcp add openmarket --url https://mcp.openmarket.xyz/
+# if sign-in doesn't finish: codex mcp login openmarket
+```
+
+**Cursor:** add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+```json
+{ "mcpServers": { "openmarket": { "url": "https://mcp.openmarket.xyz/" } } }
+```
+
+**Access level.** At sign-in, OpenMarket asks what the agent may do. This skill needs:
+
+| Access | Needed for |
+|---|---|
+| **Read and control charts** | Required: reading data, switching symbols, drawing levels |
+| **Alerts and watchlists** (ticked by default) | Recommended: finding assets in your watchlists, setting alerts |
+| **Read, control charts and trade** | Optional: only if you want the agent to place orders. Orders go through your open browser tab, within limits you set, after you arm agent trading there |
+
+**Scripts and CI** use a token instead of OAuth: create one on the [Agents page](https://openmarket.xyz/chart/console/agents) and keep it local.
+
+### 2. Install the skill
 
 **Claude Code**
 ```bash
@@ -47,7 +107,13 @@ git clone https://github.com/muddlebee/openmarket-analyst ~/.claude/skills/openm
 
 **Claude apps:** download this repo as a zip and add it as a skill in your Claude settings.
 
-**Other agents:** point the agent at `SKILL.md`; the rest of the files are referenced from it.
+**Other agents:** point the agent at `SKILL.md`; every other file is referenced from it.
+
+The scripts need Python 3 with numpy (`pip install numpy`).
+
+### 3. First run
+
+Open a chart on [openmarket.xyz](https://openmarket.xyz), then ask your agent: **"analyse BTC"**. On the first run it asks a few setup questions (style, timeframe, risk, which chart to draw on) and saves your profile.
 
 Your own files (profile, styles, level logs) live outside the skill folder: `~/.openmarket-analyst/` locally, or project docs in a Claude Project.
 

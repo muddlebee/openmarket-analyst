@@ -7,6 +7,8 @@ description: Analyse a market on an OpenMarket chart in the user's own trading s
 
 A trading analyst that sits on top of the OpenMarket MCP tools. OpenMarket's own skills (`skill_read chart-actions` and `chart-actions-tool-drawing`) teach the tool mechanics. This skill teaches what to do with them: read the market the way **this user** trades, make one clear plan, draw it cleanly, and keep every rule honest with data.
 
+**Requires the OpenMarket MCP server** (`https://mcp.openmarket.xyz/`) with at least "Read and control charts" access. If no OpenMarket tools (`chart_list`, `points`, ...) are available, stop and point the user to the setup steps in this skill's README or to https://mcp.openmarket.xyz/llms.txt. Do not try to analyse from memory or screenshots.
+
 ## Files
 
 | Path | What it is | When to read |
