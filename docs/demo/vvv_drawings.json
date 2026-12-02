@@ -1,0 +1,32 @@
+{
+  "source": "chart_drawing_list on an OpenMarket chart, HYPERLIQUID_FUTURES|VVV, analysis of 2026-12-02 10:58 UTC",
+  "marks": [
+    {"tool": "Rectangle", "reason": "Supply: Dec 1 trapped-buyer rally 26.10-26.91",
+     "anchors": [{"time": 1796094000000, "price": 26.91}, {"time": 1796274000000, "price": 26.1}],
+     "style": {"color": "#FF5A5F1A", "borderColor": "#FF5A5F99"}},
+    {"tool": "Rectangle", "reason": "Buy zone 23.50-23.70: Nov 30 nPOC + 50% of the Nov rally",
+     "anchors": [{"time": 1796072400000, "price": 23.7}, {"time": 1796274000000, "price": 23.5}],
+     "style": {"color": "#22C55E1F", "borderColor": "#22C55E99"}},
+    {"tool": "TrendLine", "text": "Stop / invalidation",
+     "anchors": [{"time": 1796072400000, "price": 22.7}, {"time": 1796274000000, "price": 22.7}],
+     "style": {"color": "#9CA3AF", "lineStyle": "dashed"}},
+    {"tool": "TrendLine", "text": "Cancel above",
+     "anchors": [{"time": 1796198400000, "price": 25.2}, {"time": 1796274000000, "price": 25.2}],
+     "style": {"color": "#F59E0B", "lineStyle": "solid"}},
+    {"tool": "Text", "text": "Supply", "anchors": [{"time": 1796256000000, "price": 26.55}], "style": {"fontColor": "#FF5A5F"}},
+    {"tool": "Text", "text": "Buy zone", "anchors": [{"time": 1796256000000, "price": 23.65}], "style": {"fontColor": "#22C55E"}},
+    {"tool": "LongPosition", "reason": "Plan: limit long 23.65, stop 22.70, target 26.00 (2.5R)",
+     "anchors": {"entry": {"time": 1796212800000, "price": 23.65}, "target": {"time": 1796248800000, "price": 26.0},
+                 "stop": {"time": 1796248800000, "price": 22.7}}},
+    {"tool": "Note", "text": "Flush (Nov 30, 20:30 IST): 164k vol (7.6x avg), sellers -45k, OI -10k. Longs dumped, not new shorts",
+     "anchors": [{"time": 1796050800000, "price": 24.75}], "style": {"color": "#F59E0B"}},
+    {"tool": "Note", "text": "Shorts cover at the low (Dec 1, 02:30 IST): 84k vol, buyers +24k, OI -38k. Low 22.98, funding hit -0.12%",
+     "anchors": [{"time": 1796072400000, "price": 24.0}], "style": {"color": "#22C55E"}},
+    {"tool": "Note", "text": "New longs (Dec 1, 04:30 IST): 77k vol, buyers +14k, OI +22k. Base at 23.5-23.6",
+     "anchors": [{"time": 1796079600000, "price": 24.65}], "style": {"color": "#22C55E"}},
+    {"tool": "Note", "text": "Trapped buyers (Dec 1, 08:30-09:30 IST): 165k vol in 2h, delta -10k, OI +43k into 26.91 high",
+     "anchors": [{"time": 1796094000000, "price": 27.05}], "style": {"color": "#FF5A5F"}},
+    {"tool": "Note", "text": "Long flush (Dec 1, 11:30 IST): 82k vol, sellers -35k, OI -66k. Lower highs since",
+     "anchors": [{"time": 1796104800000, "price": 26.7}], "style": {"color": "#F59E0B"}}
+  ]
+}
